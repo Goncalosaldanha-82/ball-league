@@ -268,6 +268,22 @@
       "variant": "TURBO SPIN",
       "mode": "PAINT",
       "date": "2026-12-02"
+    },
+    "18": {
+      "seed": 18003,
+      "ranking": [
+        "PURPLE",
+        "GREEN",
+        "BLUE",
+        "YELLOW",
+        "PINK",
+        "RED",
+        "CYAN",
+        "ORANGE"
+      ],
+      "variant": "LOW GRAVITY",
+      "mode": "ESCAPE",
+      "date": "2026-12-03"
     }
   }
 }
