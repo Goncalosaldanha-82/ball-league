@@ -160,5 +160,14 @@
     "publish_date": "2026-12-04",
     "publishAt": "2026-12-04T06:00:00Z",
     "uploaded": "2026-12-03T21:49:56.076337+00:00"
+  },
+  "19": {
+    "id": "3kg9mhHqaGM",
+    "url": "https://youtube.com/shorts/3kg9mhHqaGM",
+    "sha256": "2a55bbd272163c701294a8501aa40a5ea656815445b12ac26bf6bb39ada7fa7d",
+    "seed": 19000,
+    "publish_date": "2026-12-05",
+    "publishAt": "2026-12-05T06:00:00Z",
+    "uploaded": "2026-12-04T11:16:56.505480+00:00"
   }
 }
