@@ -300,6 +300,22 @@
       "variant": "TIGHT GAPS",
       "mode": "ELIMINATION",
       "date": "2026-12-04"
+    },
+    "20": {
+      "seed": 20000,
+      "ranking": [
+        "BLUE",
+        "RED",
+        "YELLOW",
+        "ORANGE",
+        "CYAN",
+        "PURPLE",
+        "PINK",
+        "GREEN"
+      ],
+      "variant": "HEAVY",
+      "mode": "GROW",
+      "date": "2026-12-05"
     }
   }
 }
