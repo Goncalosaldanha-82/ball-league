@@ -332,6 +332,22 @@
       "variant": "CLASSIC",
       "mode": "MULTIPLY",
       "date": "2026-12-06"
+    },
+    "22": {
+      "seed": 22000,
+      "ranking": [
+        "PURPLE",
+        "BLUE",
+        "PINK",
+        "CYAN",
+        "GREEN",
+        "ORANGE",
+        "YELLOW",
+        "RED"
+      ],
+      "variant": "TURBO SPIN",
+      "mode": "PAINT",
+      "date": "2026-12-07"
     }
   }
 }

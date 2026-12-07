@@ -187,5 +187,14 @@
     "publish_date": "2026-12-07",
     "publishAt": "2026-12-07T06:00:00Z",
     "uploaded": "2026-12-06T01:15:13.668148+00:00"
+  },
+  "22": {
+    "id": "vfvAOkbVJUA",
+    "url": "https://youtube.com/shorts/vfvAOkbVJUA",
+    "sha256": "3193699debde4df1f92c878eb66e590e721cc2fb724f542377fdb698c3cb01c2",
+    "seed": 22000,
+    "publish_date": "2026-12-08",
+    "publishAt": "2026-12-08T06:00:00Z",
+    "uploaded": "2026-12-07T00:40:09.744677+00:00"
   }
 }
