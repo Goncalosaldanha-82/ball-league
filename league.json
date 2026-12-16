@@ -476,6 +476,22 @@
       "variant": "HEAVY",
       "mode": "GROW",
       "date": "2026-12-15"
+    },
+    "31": {
+      "seed": 31000,
+      "ranking": [
+        "GREEN",
+        "RED",
+        "CYAN",
+        "PINK",
+        "ORANGE",
+        "BLUE",
+        "PURPLE",
+        "YELLOW"
+      ],
+      "variant": "CLASSIC",
+      "mode": "MULTIPLY",
+      "date": "2026-12-16"
     }
   }
 }
