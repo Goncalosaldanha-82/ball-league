@@ -277,5 +277,14 @@
     "publish_date": "2026-12-17",
     "publishAt": "2026-12-17T06:00:00Z",
     "uploaded": "2026-12-16T01:33:43.900198+00:00"
+  },
+  "32": {
+    "id": "GnDgolejmZ0",
+    "url": "https://youtube.com/shorts/GnDgolejmZ0",
+    "sha256": "132cd2eb81d1041983216ae7b0e5709e9fdc013046fb01f6b24865bf5963c5bb",
+    "seed": 32000,
+    "publish_date": "2026-12-18",
+    "publishAt": "2026-12-18T06:00:00Z",
+    "uploaded": "2026-12-17T02:49:29.104910+00:00"
   }
 }
