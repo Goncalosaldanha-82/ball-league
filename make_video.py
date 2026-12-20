@@ -242,7 +242,41 @@ def pick_seed(match, fps, variant, lo=RACE_LO, hi=RACE_HI):
 
 
 # ---------------------------------------------------------------- audio
-def make_audio(events, total, melody_seed, path, winner_t):
+# Every bounce plays the next note of a famous PUBLIC-DOMAIN melody ("guess the song" format: the viewers
+# comment the answer; the answer is revealed on the results card, which rewards watching to the end).
+MELODIES = [
+    ("JINGLE BELLS", [64, 64, 64, 64, 64, 64, 64, 67, 60, 62, 64, 65, 65, 65, 65, 65, 64, 64, 64, 64, 62, 62, 64, 62, 67]),
+    ("ODE TO JOY", [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62, 64, 64, 65, 67, 67, 65, 64, 62, 60,
+                    60, 62, 64, 62, 60, 60]),
+    ("FÜR ELISE", [76, 75, 76, 75, 76, 71, 74, 72, 69, 60, 64, 69, 71, 64, 68, 71, 72, 64, 76, 75, 76, 75, 76, 71, 74,
+                   72, 69, 60, 64, 69, 71, 64, 72, 71, 69]),
+    ("IN THE HALL OF THE MOUNTAIN KING", [57, 59, 60, 62, 64, 60, 64, 63, 59, 63, 62, 58, 62, 57, 59, 60, 62, 64, 60,
+                                          64, 69, 67, 64, 60, 64, 67]),
+    ("WE WISH YOU A MERRY CHRISTMAS", [62, 67, 67, 69, 67, 66, 64, 64, 64, 69, 69, 71, 69, 67, 66, 62, 62, 71, 71, 72,
+                                       71, 69, 67, 64, 62, 62, 64, 69, 66, 67]),
+    ("TWINKLE TWINKLE LITTLE STAR", [60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60, 67, 67, 65, 65, 64, 64,
+                                     62, 67, 67, 65, 65, 64, 64, 62]),
+    ("CARMEN – HABANERA", [62, 61, 60, 60, 59, 58, 57, 56, 55, 57, 58, 57, 56, 55, 62, 61, 60, 60, 59, 58, 57, 56, 55]),
+    ("SILENT NIGHT", [67, 69, 67, 64, 67, 69, 67, 64, 74, 74, 71, 72, 72, 67, 69, 69, 72, 71, 69, 67, 69, 67, 64]),
+    ("WILLIAM TELL OVERTURE", [67, 67, 67, 67, 67, 67, 67, 67, 72, 74, 76, 67, 67, 67, 67, 67, 67, 72, 76, 74, 71, 67,
+                               67, 67, 67, 67, 67, 67, 72, 74, 76]),
+    ("GREENSLEEVES", [57, 60, 62, 64, 65, 64, 62, 59, 55, 57, 59, 60, 57, 57, 56, 57, 59, 56, 52, 57, 60, 62, 64, 65,
+                      64, 62, 59, 55, 57, 59, 60, 59, 57, 56, 54, 56, 57]),
+    ("CANON IN D", [78, 76, 74, 73, 71, 69, 71, 73, 74, 73, 71, 69, 67, 66, 67, 64, 62, 66, 69, 67, 66, 62, 66, 64,
+                    62, 59, 62, 69, 67, 71, 69, 67]),
+    ("SWAN LAKE", [71, 64, 66, 67, 69, 71, 67, 71, 67, 71, 64, 67, 64, 60, 67, 64, 71, 64, 66, 67, 69, 71, 67, 71, 67,
+                   71, 64, 67, 64, 60, 64]),
+]
+
+
+def melody_for(match):
+    return MELODIES[(match * 5) % len(MELODIES)]          # spreads them out, never the same two days running
+
+
+SONG = {"name": ""}                                       # set by render(): shown on the results card
+
+
+def make_audio(events, total, melody_seed, path, winner_t, notes=None):
     n = int(total * SR) + SR
     buf = np.zeros(n, dtype=np.float64)
     base = 261.63
@@ -260,10 +294,34 @@ def make_audio(events, total, melody_seed, path, winner_t):
         w = np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt) + 0.12 * np.sin(6 * np.pi * f * tt)
         buf[s0:s0 + m] += amp * env * w
 
+    def piano(t0, f, amp=0.30):
+        """bright piano/marimba-like note: harmonics that die at different speeds + a soft echo"""
+        s0 = int(t0 * SR)
+        m = min(int(1.4 * SR), n - s0)
+        if m <= 0:
+            return
+        tt = np.arange(m) / SR
+        att = np.minimum(1, tt / 0.003)
+        w = (np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.55) + 0.5 * np.sin(4 * np.pi * f * tt) * np.exp(-tt / 0.25)
+             + 0.25 * np.sin(6 * np.pi * f * tt) * np.exp(-tt / 0.12) + 0.12 * np.sin(2 * np.pi * f * 1.003 * tt)
+             * np.exp(-tt / 0.8))
+        note = amp * att * w
+        buf[s0:s0 + m] += note
+        e0 = s0 + int(0.16 * SR)                          # echo
+        k = min(m, n - e0)
+        if k > 0:
+            buf[e0:e0 + k] += 0.22 * note[:k]
+
+    melody = notes or []
+    pos = 0
+
     for t, kind, i, k in events:
         if t > winner_t + END_HOLD:
             break
-        if kind == "bounce":
+        if kind == "bounce" and melody:                   # the song: next note on every bounce
+            piano(t, 440 * 2 ** ((melody[pos % len(melody)] - 69) / 12))
+            pos += 1
+        elif kind == "bounce":
             idx = max(0, min(len(scale) - 1, idx + rng.choice([-2, -1, 1, 1, 2])))
             f = base * 2 ** (scale[idx] / 12)
             tone(t, f, 0.45, 0.22, 0.16)
@@ -342,7 +400,17 @@ def draw_frame(ctx, game, match, t, winner_t, standings_after, season, variant, 
     text(ctx, f"BALL LEAGUE  ·  MATCH #{match}  ·  {label}", W / 2, 95, 30, (0.75, 0.75, 0.9))
     text(ctx, game.HEADLINE, W / 2, 195, 100 if len(game.HEADLINE) <= 15 else 78)
     pulse = 1.0 + (0.06 * math.sin(t * 10) if t < 3.0 else 0.0)
-    text(ctx, "PICK YOUR COLOR!", W / 2, 285, 64 * pulse, (1, 0.84, 0.04))
+    if t < 2.2 or not SONG["name"]:
+        text(ctx, "PICK YOUR COLOR!", W / 2, 285, 64 * pulse, (1, 0.84, 0.04))
+    else:                                                 # the second hook: it is a song
+        p2 = 1.0 + 0.05 * math.sin(t * 8)
+        text(ctx, "\u266a GUESS THE SONG \u266a", W / 2, 285, 62 * p2, (0.35, 1, 0.85))
+    for et, kind, i, k in game.events:                    # a note floats up on every bounce
+        age = t - et
+        if kind == "bounce" and 0 <= age < 0.9 and SONG["name"]:
+            x = W / 2 + ((hash((round(et, 3), i)) % 900) - 450)
+            y = 1250 - age * 260
+            text(ctx, "\u266a", x, y, 70, rgb(TEAMS[i % len(TEAMS)][1]), alpha=max(0.0, 1 - age / 0.9))
     game.draw(ctx)
 
     # scoreboard: 2 rows x 4, right under the arena and clear of the Shorts UI
@@ -394,7 +462,12 @@ def draw_frame(ctx, game, match, t, winner_t, standings_after, season, variant, 
             ctx.fill()
             text(ctx, tname, 298, yy, 38, (1, 1, 1), p, anchor="l")
             text(ctx, f"{pts} pts", 845, yy, 38, (1, 1, 1), p, anchor="r")
-        text(ctx, "COMMENT YOUR COLOR!", W / 2, 1340, 52, (1, 1, 1), p)
+        if SONG["name"]:
+            text(ctx, "\u266a THE SONG WAS: " + SONG["name"] + " \u266a", W / 2, 1300, 40 if len(SONG["name"]) < 18
+                 else 31, (0.35, 1, 0.85), p)
+            text(ctx, "DID YOU GET IT? COMMENT!", W / 2, 1370, 48, (1, 1, 1), p)
+        else:
+            text(ctx, "COMMENT YOUR COLOR!", W / 2, 1340, 52, (1, 1, 1), p)
 
 
 # ---------------------------------------------------------------- league
@@ -435,8 +508,11 @@ def metadata(match, season, ranking, table, date, variant, mode="ESCAPE"):
     titles = game_cls.TITLES
     title = titles[(match - 1) % len(titles)].format(n=match, leader=leader, rings=variant["rings"])
     rule = game_cls.RULE.format(rings=variant["rings"])
+    if len(title) + 18 <= 100:
+        title = f"{title} \U0001F3B5 Guess The Song"
     lines = [
-        "👇 Which color did you pick BEFORE the race? Comment it below!",
+        "\U0001F3B5 Every bounce plays a famous melody — can you guess the song? The answer is at the very end!",
+        "👇 Comment the song AND the color you picked BEFORE the race!",
         "",
         f"Ball League — Season {season}, Match #{match} ({date}).",
         f"Today's game: {mode.title()} — {rule} "
@@ -452,14 +528,15 @@ def metadata(match, season, ranking, table, date, variant, mode="ESCAPE"):
         "Points: 1st 10 · 2nd 8 · 3rd 6 · 4th 5 · 5th 4 · 6th 3 · 7th 2 · 8th 1",
         "Comment your color 👇 and come back tomorrow for the next match!",
         "",
-        "Original physics simulation and sound, generated with code.",
-        "#shorts #satisfying #simulation #ballrace #marblerace",
+        "Original physics simulation, generated with code. Melodies are classic public-domain tunes, played note by "
+        "note by the bounces (synthesized, no recordings).",
+        "#shorts #satisfying #simulation #guessthesong #bouncingball",
     ]
     return {
         "title": title[:100],
         "description": "\n".join(lines),
-        "tags": ["ball race", "satisfying", "physics simulation", "marble race", "which color wins",
-                 "ball league", "oddly satisfying", "bouncing balls", "shorts"],
+        "tags": ["guess the song", "bouncing ball song", "ball race", "satisfying", "physics simulation",
+                 "which color wins", "ball league", "oddly satisfying", "bouncing balls", "shorts"],
         "categoryId": "20",
         "madeForKids": False,
     }
@@ -491,13 +568,16 @@ def render(match, preview=False):
     events = [(t - skip, kind, i, k) for t, kind, i, k in probe.events if t >= skip]
 
     state["matches"][str(match)] = {"seed": seed, "ranking": ranking, "variant": variant["name"], "mode": mode,
+                                    "song": melody_for(match)[0],
                                     "date": datetime.date.today().isoformat()}
     table = standings(state, upto=match)
 
     folder = OUT / f"match_{match:03d}"
     folder.mkdir(parents=True, exist_ok=True)
     wav = folder / "audio.wav"
-    make_audio(events, total, seed, wav, winner_t)
+    song, notes = melody_for(match)
+    SONG["name"] = song
+    make_audio(events, total, seed, wav, winner_t, notes)
 
     scale = 0.5 if preview else 1.0
     ow, oh = int(W * scale), int(H * scale)
