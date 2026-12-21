@@ -556,6 +556,23 @@
       "variant": "HEAVY",
       "mode": "GROW",
       "date": "2026-12-20"
+    },
+    "36": {
+      "seed": 36000,
+      "ranking": [
+        "ORANGE",
+        "PINK",
+        "CYAN",
+        "PURPLE",
+        "RED",
+        "GREEN",
+        "YELLOW",
+        "BLUE"
+      ],
+      "variant": "CLASSIC",
+      "mode": "MULTIPLY",
+      "song": "JINGLE BELLS",
+      "date": "2026-12-21"
     }
   }
 }
