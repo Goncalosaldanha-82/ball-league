@@ -573,6 +573,23 @@
       "mode": "MULTIPLY",
       "song": "JINGLE BELLS",
       "date": "2026-12-21"
+    },
+    "37": {
+      "seed": 37000,
+      "ranking": [
+        "RED",
+        "ORANGE",
+        "PINK",
+        "BLUE",
+        "PURPLE",
+        "YELLOW",
+        "CYAN",
+        "GREEN"
+      ],
+      "variant": "TURBO SPIN",
+      "mode": "PAINT",
+      "song": "TWINKLE TWINKLE LITTLE STAR",
+      "date": "2026-12-22"
     }
   }
 }
