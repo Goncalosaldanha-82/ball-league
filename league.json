@@ -590,6 +590,23 @@
       "mode": "PAINT",
       "song": "TWINKLE TWINKLE LITTLE STAR",
       "date": "2026-12-22"
+    },
+    "38": {
+      "seed": 38003,
+      "ranking": [
+        "ORANGE",
+        "GREEN",
+        "PINK",
+        "CYAN",
+        "YELLOW",
+        "PURPLE",
+        "RED",
+        "BLUE"
+      ],
+      "variant": "LOW GRAVITY",
+      "mode": "ESCAPE",
+      "song": "CANON IN D",
+      "date": "2026-12-23"
     }
   }
 }
