@@ -607,6 +607,23 @@
       "mode": "ESCAPE",
       "song": "CANON IN D",
       "date": "2026-12-23"
+    },
+    "39": {
+      "seed": 39002,
+      "ranking": [
+        "PURPLE",
+        "YELLOW",
+        "RED",
+        "PINK",
+        "ORANGE",
+        "CYAN",
+        "BLUE",
+        "GREEN"
+      ],
+      "variant": "TIGHT GAPS",
+      "mode": "ELIMINATION",
+      "song": "IN THE HALL OF THE MOUNTAIN KING",
+      "date": "2026-12-24"
     }
   }
 }
