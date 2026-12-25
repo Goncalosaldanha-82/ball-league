@@ -624,6 +624,23 @@
       "mode": "ELIMINATION",
       "song": "IN THE HALL OF THE MOUNTAIN KING",
       "date": "2026-12-24"
+    },
+    "40": {
+      "seed": 40000,
+      "ranking": [
+        "GREEN",
+        "CYAN",
+        "YELLOW",
+        "BLUE",
+        "ORANGE",
+        "PURPLE",
+        "PINK",
+        "RED"
+      ],
+      "variant": "HEAVY",
+      "mode": "GROW",
+      "song": "WILLIAM TELL OVERTURE",
+      "date": "2026-12-25"
     }
   }
 }
