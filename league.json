@@ -641,6 +641,23 @@
       "mode": "GROW",
       "song": "WILLIAM TELL OVERTURE",
       "date": "2026-12-25"
+    },
+    "41": {
+      "seed": 41000,
+      "ranking": [
+        "RED",
+        "YELLOW",
+        "CYAN",
+        "BLUE",
+        "GREEN",
+        "PINK",
+        "ORANGE",
+        "PURPLE"
+      ],
+      "variant": "CLASSIC",
+      "mode": "MULTIPLY",
+      "song": "ODE TO JOY",
+      "date": "2026-12-26"
     }
   }
 }
