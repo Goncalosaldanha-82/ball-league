@@ -675,6 +675,23 @@
       "mode": "PAINT",
       "song": "CARMEN \u2013 HABANERA",
       "date": "2026-12-27"
+    },
+    "43": {
+      "seed": 43001,
+      "ranking": [
+        "GREEN",
+        "PURPLE",
+        "YELLOW",
+        "RED",
+        "ORANGE",
+        "CYAN",
+        "PINK",
+        "BLUE"
+      ],
+      "variant": "LOW GRAVITY",
+      "mode": "ESCAPE",
+      "song": "SWAN LAKE",
+      "date": "2026-12-28"
     }
   }
 }

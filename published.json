@@ -376,5 +376,14 @@
     "publish_date": "2026-12-28",
     "publishAt": "2026-12-28T06:00:00Z",
     "uploaded": "2026-12-27T00:03:34.457963+00:00"
+  },
+  "43": {
+    "id": "nPQmiMw9SNM",
+    "url": "https://youtube.com/shorts/nPQmiMw9SNM",
+    "sha256": "0fc10cb3dacc0456915fcc3b09ccc0ca5b0062edaaa1745e2106680df7d2f655",
+    "seed": 43001,
+    "publish_date": "2026-12-29",
+    "publishAt": "2026-12-29T06:00:00Z",
+    "uploaded": "2026-12-28T03:18:45.430379+00:00"
   }
 }
