@@ -692,6 +692,23 @@
       "mode": "ESCAPE",
       "song": "SWAN LAKE",
       "date": "2026-12-28"
+    },
+    "44": {
+      "seed": 44000,
+      "ranking": [
+        "RED",
+        "PURPLE",
+        "GREEN",
+        "BLUE",
+        "ORANGE",
+        "YELLOW",
+        "CYAN",
+        "PINK"
+      ],
+      "variant": "TIGHT GAPS",
+      "mode": "ELIMINATION",
+      "song": "WE WISH YOU A MERRY CHRISTMAS",
+      "date": "2026-12-29"
     }
   }
 }
