@@ -709,6 +709,23 @@
       "mode": "ELIMINATION",
       "song": "WE WISH YOU A MERRY CHRISTMAS",
       "date": "2026-12-29"
+    },
+    "45": {
+      "seed": 45000,
+      "ranking": [
+        "BLUE",
+        "PINK",
+        "YELLOW",
+        "ORANGE",
+        "RED",
+        "PURPLE",
+        "GREEN",
+        "CYAN"
+      ],
+      "variant": "HEAVY",
+      "mode": "GROW",
+      "song": "GREENSLEEVES",
+      "date": "2026-12-30"
     }
   }
 }
