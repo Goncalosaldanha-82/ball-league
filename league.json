@@ -726,6 +726,23 @@
       "mode": "GROW",
       "song": "GREENSLEEVES",
       "date": "2026-12-30"
+    },
+    "46": {
+      "seed": 46000,
+      "ranking": [
+        "PURPLE",
+        "RED",
+        "BLUE",
+        "GREEN",
+        "PINK",
+        "ORANGE",
+        "YELLOW",
+        "CYAN"
+      ],
+      "variant": "CLASSIC",
+      "mode": "MULTIPLY",
+      "song": "F\u00dcR ELISE",
+      "date": "2026-12-31"
     }
   }
 }
