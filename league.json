@@ -743,6 +743,23 @@
       "mode": "MULTIPLY",
       "song": "F\u00dcR ELISE",
       "date": "2026-12-31"
+    },
+    "47": {
+      "seed": 47000,
+      "ranking": [
+        "PURPLE",
+        "CYAN",
+        "YELLOW",
+        "BLUE",
+        "GREEN",
+        "PINK",
+        "ORANGE",
+        "RED"
+      ],
+      "variant": "TURBO SPIN",
+      "mode": "PAINT",
+      "song": "SILENT NIGHT",
+      "date": "2027-01-01"
     }
   }
 }
