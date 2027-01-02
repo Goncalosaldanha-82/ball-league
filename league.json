@@ -760,6 +760,23 @@
       "mode": "PAINT",
       "song": "SILENT NIGHT",
       "date": "2027-01-01"
+    },
+    "48": {
+      "seed": 48004,
+      "ranking": [
+        "RED",
+        "YELLOW",
+        "BLUE",
+        "PURPLE",
+        "CYAN",
+        "PINK",
+        "ORANGE",
+        "GREEN"
+      ],
+      "variant": "LOW GRAVITY",
+      "mode": "ESCAPE",
+      "song": "JINGLE BELLS",
+      "date": "2027-01-02"
     }
   }
 }
